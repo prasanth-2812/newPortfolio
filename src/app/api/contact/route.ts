@@ -52,6 +52,27 @@ export async function POST(request: Request) {
       `,
     });
 
+    // Trigger n8n automation webhook (non-blocking if N8N_WEBHOOK_URL is configured)
+    const n8nWebhookUrl = process.env.N8N_WEBHOOK_URL;
+    if (n8nWebhookUrl) {
+      try {
+        await fetch(n8nWebhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            submittedAt: new Date().toISOString(),
+            source: "prasanth-portfolio",
+          }),
+          signal: AbortSignal.timeout(5000),
+        });
+      } catch (webhookErr) {
+        console.error("n8n webhook error:", webhookErr);
+      }
+    }
+
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("SMTP send error:", err);
