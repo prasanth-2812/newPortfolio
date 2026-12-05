@@ -5,7 +5,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import AmbientBackground from "@/components/AmbientBackground";
 import { PROFILE } from "@/data/portfolio";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://prasanthkathi.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.prasanthkathi.in";
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
