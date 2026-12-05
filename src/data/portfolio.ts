@@ -43,7 +43,7 @@ export const PROFILE = {
   availability: "Open to AI / Full-Stack Roles & Select Freelance",
   resumePath: "/Prasanth_Kathi_Resume.pdf",
   linkedin: "https://www.linkedin.com/in/prasanth-kathi",
-  github: "https://github.com/prasanthkathi",
+  github: "https://github.com/prasanth-2812",
 };
 
 export const PROJECTS: Project[] = [
@@ -73,24 +73,24 @@ export const PROJECTS: Project[] = [
   {
     id: "best-technologies",
     index: "02",
-    title: "Best Technologies — Business Website",
-    subtitle: "Client Web Presence, Service Showcase & Lead Generation",
-    category: "Client / Commercial Web",
+    title: "Best Technologies — Computer Service Center",
+    subtitle: "Freelance Business Website, Local SEO & Lead Capture",
+    category: "Freelance / Web & SEO",
     year: "2026",
     liveUrl: "https://besttechnologies.besttechbazar.com/",
     summary:
-      "Designed, built, and deployed a fast, SEO-ready commercial website for Best Technologies to establish their online presence and capture client leads.",
+      "Designed, developed, and deployed a complete responsive website for a computer service center with full on-page and technical SEO for local customer search visibility.",
     problem:
-      "Best Technologies needed a credible, mobile-responsive business website to showcase their products and services clearly and convert local & online inquiries.",
+      "A local computer service center needed a trustworthy, mobile-first web presence to rank for local customer searches and convert service inquiries online.",
     architecture:
-      "Engineered a responsive, performance-optimized web application with clean semantic markup, fast asset delivery, and direct inquiry/WhatsApp conversion paths.",
+      "Owned end-to-end delivery from requirements to live deployment — built responsive UI views alongside full technical SEO (meta tags, structured data, sitemap, and page speed optimization).",
     highlights: [
-      "Delivered a complete end-to-end production website for a real commercial business client.",
-      "Built responsive layouts tuned for mobile, tablet, and desktop visitors.",
-      "Structured semantic HTML and metadata for search engine discoverability.",
-      "Deployed and configured live on custom subdomain infrastructure.",
+      "Owned complete freelance delivery from requirements gathering to live deployment and client handover.",
+      "Implemented full on-page & technical SEO (meta tags, JSON-LD structured data, XML sitemap, and page speed optimization).",
+      "Engineered responsive layouts tailored for mobile, tablet, and desktop visitors.",
+      "Improved local search visibility for customers looking for computer repair and IT services.",
     ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "SEO", "Responsive UI"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Technical SEO", "Structured Data"],
     accent: "forest",
   },
   {
@@ -235,7 +235,7 @@ export const SKILL_GROUPS = [
   },
   {
     category: "Frontend & Mobile",
-    items: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "React Native", "Flutter"],
+    items: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "React Native", "Flutter", "SEO"],
   },
   {
     category: "Cloud, DevOps & Data",

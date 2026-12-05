@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
@@ -125,6 +126,26 @@ function ProjectVisualPreview({ projectId }: { projectId: string }) {
 
 export default function SelectedWork() {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!activeProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveProject(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeProject]);
+
   const featured = PROJECTS[0];
   const secondary = PROJECTS.slice(1);
 
@@ -241,119 +262,146 @@ export default function SelectedWork() {
         </div>
       </div>
 
-      {/* Case Study Slide-Over Drawer */}
-      <AnimatePresence>
-        {activeProject && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              onClick={() => setActiveProject(null)}
-              className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs"
-            />
-            <motion.aside
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 32, stiffness: 280 }}
-              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-2xl overflow-y-auto border-l border-rule bg-paper p-6 shadow-2xl sm:p-10"
-            >
-              <div className="flex items-center justify-between border-b border-rule pb-5">
-                <span className="font-mono text-xs uppercase tracking-widest text-terracotta">
-                  Case Study {activeProject.index} · {activeProject.year}
-                </span>
-                <button
+      {/* Centered Case Study Modal (Portaled to body + data-lenis-prevent for smooth internal scroll) */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {activeProject && (
+              <div
+                data-lenis-prevent
+                className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 md:p-10"
+              >
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.22 }}
                   onClick={() => setActiveProject(null)}
-                  aria-label="Close case study"
-                  className="rounded-full border border-rule p-2 text-ink-muted transition-colors hover:border-ink hover:text-ink"
+                  className="fixed inset-0 bg-ink/55 backdrop-blur-sm"
+                />
+
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={activeProject.title}
+                  initial={{ opacity: 0, scale: 0.95, y: 18 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                  transition={{ type: "spring", damping: 28, stiffness: 320 }}
+                  className="relative z-10 flex max-h-[86vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-rule bg-paper shadow-2xl"
                 >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+                  {/* Sticky Modal Header */}
+                  <div className="flex shrink-0 items-center justify-between gap-4 border-b border-rule bg-paper-card px-6 py-4 sm:px-8">
+                    <div className="flex items-center gap-3">
+                      <span className="rounded-full bg-terracotta/15 px-3 py-1 font-mono text-[11px] font-medium text-terracotta">
+                        {activeProject.index} · {activeProject.year}
+                      </span>
+                      <span className="hidden font-mono text-xs uppercase tracking-wider text-ink-subtle sm:inline">
+                        {activeProject.category}
+                      </span>
+                    </div>
 
-              <div className="mt-8">
-                <p className="font-mono text-xs uppercase tracking-wider text-ink-subtle">
-                  {activeProject.category}
-                </p>
-                <h3 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">
-                  {activeProject.title}
-                </h3>
-                <p className="mt-2 text-base font-medium text-ink-muted">
-                  {activeProject.subtitle}
-                </p>
-
-                {activeProject.liveUrl && (
-                  <a
-                    href={activeProject.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-medium text-paper-card transition-colors hover:bg-terracotta"
-                  >
-                    <span>Visit Live Product</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
-
-                <div className="mt-8 space-y-7 border-t border-rule pt-7">
-                  <div>
-                    <h4 className="font-mono text-xs uppercase tracking-wider text-ink-subtle">
-                      The Problem
-                    </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                      {activeProject.problem}
-                    </p>
-                  </div>
-
-                  <div>
-                    <h4 className="font-mono text-xs uppercase tracking-wider text-ink-subtle">
-                      Architecture &amp; Approach
-                    </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                      {activeProject.architecture}
-                    </p>
-                  </div>
-
-                  <div>
-                    <h4 className="font-mono text-xs uppercase tracking-wider text-ink-subtle">
-                      Key Engineering Highlights
-                    </h4>
-                    <ul className="mt-3 space-y-2.5">
-                      {activeProject.highlights.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed text-ink"
+                    <div className="flex items-center gap-2.5">
+                      {activeProject.liveUrl && (
+                        <a
+                          href={activeProject.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-xs font-medium text-paper-card transition-colors hover:bg-terracotta"
                         >
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4 className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-ink-subtle">
-                      <Layers className="h-3.5 w-3.5" />
-                      <span>Tech Stack</span>
-                    </h4>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {activeProject.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full border border-rule bg-paper-card px-3 py-1 font-mono text-xs text-ink"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                          <span>Visit Live</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                      <button
+                        onClick={() => setActiveProject(null)}
+                        aria-label="Close case study"
+                        className="rounded-full border border-rule bg-paper p-2 text-ink-muted transition-colors hover:border-ink hover:text-ink"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
                     </div>
                   </div>
-                </div>
+
+                  {/* Smooth Scrollable Content */}
+                  <div
+                    data-lenis-prevent
+                    className="flex-1 overflow-y-auto overscroll-contain p-6 sm:p-8"
+                  >
+                    <h3 className="font-serif text-3xl leading-tight text-ink sm:text-4xl">
+                      {activeProject.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm font-medium text-ink-muted sm:text-base">
+                      {activeProject.subtitle}
+                    </p>
+
+                    <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+                      {activeProject.summary}
+                    </p>
+
+                    {/* Problem & Architecture 2-Column Grid */}
+                    <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2">
+                      <div className="rounded-2xl border border-rule bg-paper-card p-5">
+                        <h4 className="font-mono text-[11px] uppercase tracking-wider text-terracotta">
+                          The Problem
+                        </h4>
+                        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                          {activeProject.problem}
+                        </p>
+                      </div>
+
+                      <div className="rounded-2xl border border-rule bg-paper-card p-5">
+                        <h4 className="font-mono text-[11px] uppercase tracking-wider text-forest">
+                          Architecture &amp; Approach
+                        </h4>
+                        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                          {activeProject.architecture}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Key Engineering Highlights */}
+                    <div className="mt-7">
+                      <h4 className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
+                        Key Engineering Highlights
+                      </h4>
+                      <ul className="mt-3 space-y-2.5">
+                        {activeProject.highlights.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-ink"
+                          >
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Tech Stack */}
+                    <div className="mt-7 border-t border-rule pt-5">
+                      <h4 className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
+                        <Layers className="h-3.5 w-3.5" />
+                        <span>Tech Stack</span>
+                      </h4>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {activeProject.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-rule bg-paper-card px-3 py-1 font-mono text-xs text-ink"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
-            </motion.aside>
-          </>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }
