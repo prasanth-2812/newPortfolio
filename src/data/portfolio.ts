@@ -39,7 +39,7 @@ export const PROFILE = {
     "Production experience shipping full-stack platforms, webhook-driven WhatsApp Cloud API automation, and Dockerized deployments with TypeScript, Python, React, and FastAPI.",
   email: "prasanthkathi05@gmail.com",
   phone: "+91 9652824932",
-  location: "Andhra Pradesh, India",
+  location: "Kakinada, Andhra Pradesh, India",
   availability: "Open to AI / Full-Stack Roles & Select Freelance",
   resumePath: "/Prasanth_Kathi_Resume.pdf",
   linkedin: "https://www.linkedin.com/in/prasanth-kathi",
@@ -71,8 +71,31 @@ export const PROJECTS: Project[] = [
     accent: "terracotta",
   },
   {
-    id: "phishing-detector",
+    id: "best-technologies",
     index: "02",
+    title: "Best Technologies — Business Website",
+    subtitle: "Client Web Presence, Service Showcase & Lead Generation",
+    category: "Client / Commercial Web",
+    year: "2026",
+    liveUrl: "https://besttechnologies.besttechbazar.com/",
+    summary:
+      "Designed, built, and deployed a fast, SEO-ready commercial website for Best Technologies to establish their online presence and capture client leads.",
+    problem:
+      "Best Technologies needed a credible, mobile-responsive business website to showcase their products and services clearly and convert local & online inquiries.",
+    architecture:
+      "Engineered a responsive, performance-optimized web application with clean semantic markup, fast asset delivery, and direct inquiry/WhatsApp conversion paths.",
+    highlights: [
+      "Delivered a complete end-to-end production website for a real commercial business client.",
+      "Built responsive layouts tuned for mobile, tablet, and desktop visitors.",
+      "Structured semantic HTML and metadata for search engine discoverability.",
+      "Deployed and configured live on custom subdomain infrastructure.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "SEO", "Responsive UI"],
+    accent: "forest",
+  },
+  {
+    id: "phishing-detector",
+    index: "03",
     title: "Phishing Website Detector",
     subtitle: "ML Classification & Real-Time URL Analysis",
     category: "Machine Learning / Security",
@@ -93,7 +116,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "bronotes",
-    index: "03",
+    index: "04",
     title: "BroNotes — Expense & Shared Notes",
     subtitle: "Mobile-First Personal Finance & Collaboration",
     category: "Mobile App / Flutter",

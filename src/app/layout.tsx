@@ -38,20 +38,22 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Prasanth Kathi — Software & AI Engineer | Full-Stack Developer",
+    default: "Prasanth Kathi — Web Developer & Software / AI Engineer in Kakinada",
     template: "%s | Prasanth Kathi",
   },
   description:
-    "Official portfolio of Prasanth Kathi — Software & AI Engineer building production web, mobile, and LLM-powered automation systems using TypeScript, Python, React, Next.js, and FastAPI.",
+    "Prasanth Kathi is a full-stack web developer and Software & AI Engineer based in Kakinada, Andhra Pradesh, building production websites, Next.js apps, FastAPI backends, and LLM automation.",
   keywords: [
     "Prasanth Kathi",
+    "Web developers in Kakinada",
+    "Web developer in Kakinada",
+    "Freelance web developer Kakinada",
+    "Best web developer in Kakinada",
+    "Software Engineer Kakinada",
+    "Full-Stack Developer Kakinada",
     "Prasanth Kathi Portfolio",
-    "Prasanth Kathi Software Engineer",
-    "Prasanth Kathi AI Engineer",
-    "Full-Stack Developer India",
-    "FastAPI React TypeScript Developer",
+    "FastAPI React Next.js Developer",
     "WhatsApp Cloud API Developer",
-    "2io platform",
   ],
   authors: [{ name: "Prasanth Kathi", url: siteUrl }],
   creator: "Prasanth Kathi",
@@ -75,15 +77,15 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName: "Prasanth Kathi",
-    title: "Prasanth Kathi — Software & AI Engineer",
+    title: "Prasanth Kathi — Web Developer & Software / AI Engineer in Kakinada",
     description:
-      "Software & AI Engineer shipping production web, mobile, and LLM automation systems with TypeScript, Python, React, and FastAPI.",
+      "Full-stack web developer & AI Engineer in Kakinada, Andhra Pradesh shipping production websites, web apps, and LLM automation.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Prasanth Kathi — Software & AI Engineer",
+    title: "Prasanth Kathi — Web Developer & AI Engineer in Kakinada",
     description:
-      "Official portfolio of Prasanth Kathi — Software & AI Engineer.",
+      "Official portfolio of Prasanth Kathi — Web Developer & Software/AI Engineer in Kakinada.",
   },
 };
 
@@ -103,10 +105,11 @@ export default function RootLayout({
         url: siteUrl,
         email: PROFILE.email,
         telephone: PROFILE.phone,
-        jobTitle: "Software & AI Engineer",
+        jobTitle: "Web Developer & Software / AI Engineer",
         description: PROFILE.subBio,
         address: {
           "@type": "PostalAddress",
+          addressLocality: "Kakinada",
           addressRegion: "Andhra Pradesh",
           addressCountry: "IN",
         },
@@ -120,6 +123,7 @@ export default function RootLayout({
         },
         sameAs: [PROFILE.linkedin, PROFILE.github],
         knowsAbout: [
+          "Web Development",
           "TypeScript",
           "Python",
           "React",
@@ -133,10 +137,31 @@ export default function RootLayout({
         ],
       },
       {
+        "@type": "ProfessionalService",
+        "@id": `${siteUrl}/#service`,
+        name: "Prasanth Kathi — Web Development & AI Engineering",
+        url: siteUrl,
+        telephone: PROFILE.phone,
+        email: PROFILE.email,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Kakinada",
+          addressRegion: "Andhra Pradesh",
+          addressCountry: "IN",
+        },
+        areaServed: [
+          { "@type": "City", name: "Kakinada" },
+          { "@type": "State", name: "Andhra Pradesh" },
+          { "@type": "Country", name: "India" },
+        ],
+        serviceType: "Web Development, Full-Stack Applications, AI Workflow Automation",
+        provider: { "@id": `${siteUrl}/#person` },
+      },
+      {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
-        name: "Prasanth Kathi — Portfolio",
+        name: "Prasanth Kathi — Web Developer & Portfolio",
         publisher: { "@id": `${siteUrl}/#person` },
       },
     ],

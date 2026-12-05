@@ -92,8 +92,9 @@ export default function Hero() {
               className="mt-6 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg"
             >
               I&apos;m <span className="font-semibold text-ink">{PROFILE.name}</span> — a{" "}
-              {PROFILE.title} crafting full-stack web apps, mobile experiences, and LLM-powered
-              automation with TypeScript, Python, React, and FastAPI.
+              {PROFILE.title} &amp; Web Developer in Kakinada, crafting full-stack web apps,
+              mobile experiences, and LLM-powered automation with TypeScript, Python, React, and
+              FastAPI.
             </motion.p>
 
             <motion.div

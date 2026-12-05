@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
   ArrowUpRight,
+  Building2,
   Layers,
   MessageSquareCode,
   ShieldCheck,
@@ -46,6 +47,29 @@ function ProjectVisualPreview({ projectId }: { projectId: string }) {
         <div className="mt-4 flex items-center justify-between rounded-xl border border-contrast-ink/10 bg-contrast-ink/5 px-3.5 py-2.5 font-mono text-[11px] text-contrast-ink/75">
           <span>POST /webhooks/whatsapp → 200 OK</span>
           <Activity className="h-3.5 w-3.5 text-terracotta" />
+        </div>
+      </div>
+    );
+  }
+
+  if (projectId === "best-technologies") {
+    return (
+      <div className="rounded-2xl border border-rule bg-paper-elevated/80 p-5">
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-forest">
+            <Building2 className="h-4 w-4" />
+            Best Technologies
+          </span>
+          <span className="rounded-full bg-forest/15 px-2.5 py-0.5 font-mono text-[10px] font-medium text-forest">
+            Live Client Site
+          </span>
+        </div>
+        <div className="mt-4 rounded-xl border border-rule bg-paper-card p-3 font-mono text-[11px] text-ink-muted truncate">
+          besttechnologies.besttechbazar.com
+        </div>
+        <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-ink-subtle">
+          <span>Business Web · SEO</span>
+          <span className="text-forest">● Production</span>
         </div>
       </div>
     );
@@ -170,8 +194,8 @@ export default function SelectedWork() {
           </div>
         </motion.article>
 
-        {/* Secondary 2-Column Visual Cards */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* Secondary 3-Column Visual Cards */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {secondary.map((project, idx) => (
             <motion.article
               key={project.id}
